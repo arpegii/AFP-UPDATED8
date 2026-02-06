@@ -79,16 +79,6 @@
                                 {{ $document->document_number }}
                             </td>
 
-<<<<<<< HEAD
-                            <!-- Document Title -->
-                            <td class="px-6 py-4">
-                                {{ $document->title }}
-                            </td>
-
-                            <!-- Sender Unit -->
-                            <td class="px-6 py-4">
-                                {{ $document->senderUnit ? $document->senderUnit->name : 'Admin' }}
-=======
                             <!-- Sender Unit -->
                             <td class="px-6 py-4">
                                 {{ $document->senderUnit->name ?? '-' }}
@@ -97,7 +87,6 @@
                             <!-- Title -->
                             <td class="px-6 py-4">
                                 {{ $document->title }}
->>>>>>> aa976b8ceb30a32ced7f165f3886fbaff8b03ab4
                             </td>
 
                             <!-- Type -->
@@ -392,20 +381,12 @@
                 >
                     <option value="">Select Receiving Unit</option>
                     @foreach($units as $unit)
-<<<<<<< HEAD
-                        @if(auth()->user()->isAdmin() || $unit->id != auth()->user()->unit_id)
-=======
                         @if($unit->id != auth()->user()->unit_id)
->>>>>>> aa976b8ceb30a32ced7f165f3886fbaff8b03ab4
                             <option value="{{ $unit->id }}">{{ $unit->name }}</option>
                         @endif
                     @endforeach
                 </select>
-<<<<<<< HEAD
-                <p class="text-xs text-gray-500 mt-1">{{ auth()->user()->isAdmin() ? 'Select destination unit' : 'You cannot send to your own unit' }}</p>
-=======
                 <p class="text-xs text-gray-500 mt-1">You cannot send to your own unit</p>
->>>>>>> aa976b8ceb30a32ced7f165f3886fbaff8b03ab4
             </div>
 
             <!-- Document Type -->
